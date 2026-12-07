@@ -35,7 +35,8 @@ const C = await (await fetch('../build/constants.json')).json();
 // ---------------------------------------------------------------- renderer, camera, look
 const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: Q.has('capture') });
-renderer.setPixelRatio(Math.min(devicePixelRatio, Q.has('dpr') ? +Q.get('dpr') : 1));
+// Ben 2026-12-07 "It is very blurry": draw at the screen's own pixel density (up to 2, Retina), not 1
+renderer.setPixelRatio(Math.min(devicePixelRatio, Q.has('dpr') ? +Q.get('dpr') : 2));
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.08, 6000);

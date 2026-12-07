@@ -185,7 +185,10 @@ export class Look {
     const Qs = new URLSearchParams(location.search);
     this.renderScale = 1; this.scaleFixed = Qs.has('scale');
     if (this.scaleFixed) { this.renderScale = THREE.MathUtils.clamp(+Qs.get('scale') || 1, 0.25, 2); this.resize(); }
-    this.maxScale = +(Qs.get('maxscale') || 1); this.minScale = 0.5;
+    this.maxScale = +(Qs.get('maxscale') || 1);
+    // the dynamic resolution never drops below one drawn pixel per CSS pixel on a Retina screen, or 0.75 on a 1x screen
+    // (Ben 2026-12-07: "It is very blurry"; it used to go down to half of a 1x canvas)
+    this.minScale = Math.max(0.5, 0.75 / r.getPixelRatio());
     this.targetMs = 1000 / +(Qs.get('fps') || 60); this.frameIv = [];   // the frame time to hold (60 fps unless ?fps=)
     this.gpu = { ext: r.getContext().getExtension('EXT_disjoint_timer_query_webgl2'), free: [], busy: [], ms: [], last: 0, t: 0, calm: 0 };
     this._v = new THREE.Vector3(); this._m = new THREE.Matrix4(); this._mi = new THREE.Matrix4();

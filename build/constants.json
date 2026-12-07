@@ -1,0 +1,294 @@
+{
+ "ROD": 4.0,
+ "BAY": 12.0,
+ "STOREY": 6.0,
+ "SPANS": [
+  24.0,
+  16.0,
+  12.0,
+  8.0
+ ],
+ "HEIGHTS": [
+  72.0,
+  48.0,
+  36.0,
+  24.0
+ ],
+ "LINES": [
+  12.0,
+  28.0,
+  40.0,
+  48.0
+ ],
+ "ROOFS": [
+  76.0,
+  50.0,
+  38.0,
+  26.0
+ ],
+ "RIDGE": 92.0,
+ "HALF_W": 48.0,
+ "SQ": 48.0,
+ "ARM_END": 132.0,
+ "BUTTRESS": 12.0,
+ "FONT_X": -144.0,
+ "WEST_WALL": -172.0,
+ "WEST_FRONT": -192.0,
+ "STAIR_HALF": 24.0,
+ "SPLIT_X": -150.0,
+ "STREAM_Y": 64.0,
+ "CHOIR_X": 72.0,
+ "CHOIR_Z": 6.0,
+ "SANCT_X": 120.0,
+ "SANCT_Z": 12.0,
+ "ALTAR_X": 144.0,
+ "APSE_R": 12.0,
+ "AMB1_R": 28.0,
+ "AMB2_R": 40.0,
+ "CHEVET_R": 48.0,
+ "TRANSEPT_WALL": 120.0,
+ "PORCH": 144.0,
+ "GREAT_RING": 144.0,
+ "CLOISTER_HALF": 6.0,
+ "CLOISTER_TOP": 24.0,
+ "GARDEN_RING": 72.0,
+ "GARDEN_RING_Z": 50.0,
+ "CRYPT_RING_Z": -24.0,
+ "K_CURVE": 3456.0,
+ "TOWER_TIERS": [
+  [
+   32,
+   48.0,
+   72.0,
+   96.0
+  ],
+  [
+   16,
+   36.0,
+   96.0,
+   144.0
+  ],
+  [
+   8,
+   24.0,
+   144.0,
+   216.0
+  ],
+  [
+   4,
+   12.0,
+   216.0,
+   252.0
+  ]
+ ],
+ "SPIRE": [
+  252.0,
+  288.0
+ ],
+ "SUMMIT": 288.0,
+ "CORONA_Z": 54.0,
+ "CORONA_R": 18.0,
+ "CORONA_SHELLS": 13,
+ "HEART_D": 1.5,
+ "MODEL_SCALE": 144,
+ "D": 101.82337649086284,
+ "WEST_TOWERS": [
+  [
+   -178.0,
+   38.0,
+   28.0,
+   192.0
+  ],
+  [
+   -178.0,
+   -38.0,
+   28.0,
+   192.0
+  ]
+ ],
+ "EAST_TOWERS": [
+  [
+   138.0,
+   64.0,
+   28.0,
+   192.0
+  ],
+  [
+   138.0,
+   -64.0,
+   28.0,
+   192.0
+  ]
+ ],
+ "TRANSEPT_TOWERS": [
+  [
+   38.0,
+   132.0,
+   24.0,
+   144.0
+  ],
+  [
+   38.0,
+   -132.0,
+   24.0,
+   144.0
+  ],
+  [
+   -38.0,
+   132.0,
+   24.0,
+   144.0
+  ],
+  [
+   -38.0,
+   -132.0,
+   24.0,
+   144.0
+  ]
+ ],
+ "RING_TOWERS": [
+  [
+   101.82337649086284,
+   101.82337649086284,
+   20.0,
+   96.0
+  ],
+  [
+   101.82337649086284,
+   -101.82337649086284,
+   20.0,
+   96.0
+  ],
+  [
+   -101.82337649086284,
+   101.82337649086284,
+   20.0,
+   96.0
+  ],
+  [
+   -101.82337649086284,
+   -101.82337649086284,
+   20.0,
+   96.0
+  ]
+ ],
+ "TURRETS": [
+  [
+   48.0,
+   48.0,
+   6.0,
+   96.0
+  ],
+  [
+   48.0,
+   -48.0,
+   6.0,
+   96.0
+  ],
+  [
+   -48.0,
+   48.0,
+   6.0,
+   96.0
+  ],
+  [
+   -48.0,
+   -48.0,
+   6.0,
+   96.0
+  ]
+ ],
+ "TIER_W": 12.0,
+ "TIER_DROP": 6.0,
+ "N_TIERS": 8,
+ "CLIFF_H": 100.0,
+ "LATITUDE": 48.0,
+ "AXIS_AZIMUTH": 87.0,
+ "ARCADE_TOP": 42.0,
+ "PASSAGE_UPPER": 50.0,
+ "GALLERY_TOP": 48.0,
+ "CAPITAL_Z": 30.0,
+ "CLERESTORY_SILL": 50.0,
+ "MAIN_WALL_T": 2.4,
+ "PIER_CORE_R": 1.25,
+ "SHAFT_R": 0.38,
+ "LUNETTE_RISE": 9.4,
+ "LUNETTE_SPRING": 61.2,
+ "WINDOW_SPRING": 62.0,
+ "GALLERY_Z": 12.0,
+ "PIER_D": [
+  4.0,
+  3.0,
+  2.4
+ ],
+ "WALL_T": 2.0,
+ "BUTTRESS_W": 4.0,
+ "CELL_STOREY": 6.0,
+ "CELLS_PER_BUTTRESS": 6,
+ "CELL_H": 4.9,
+ "CELL_LEVELS": [
+  4.0,
+  10.5,
+  16.0,
+  22.0,
+  27.5,
+  33.0
+ ],
+ "VICE_BAYS": [
+  60.0,
+  84.0,
+  108.0
+ ],
+ "TOWER_WALL": 4.0,
+ "RING_GALLERY_STEP": 6.0,
+ "TURRET_BODY": 82.0,
+ "CRYPT_Z": -12.0,
+ "CRYPT_HALF": 28.0,
+ "LOWER_ROTUNDA_RINGS": [
+  12.0,
+  24.0,
+  36.0
+ ],
+ "CRYPT_COL_R": 0.7,
+ "RING_TUNNEL_W": 6.0,
+ "TIER_ROOM_W": 6.0,
+ "TIER_ROOM_D": 10.0,
+ "TIER_ROOM_H": 4.5,
+ "TIER_HALL_D": 24.0,
+ "CLOISTER_BAY_DEG": 5.0,
+ "N_TUNNELS": 16,
+ "ARCADE_WALL_T": [
+  2.4,
+  1.8,
+  1.4
+ ],
+ "PARTITION_T": 0.6,
+ "BEARING_T": 1.2,
+ "SLAB_T": 0.6,
+ "VAULT_SPRING": [
+  59.0,
+  39.0,
+  29.2,
+  19.0
+ ],
+ "ARCADE_SPRING": [
+  30.0,
+  20.0,
+  5.0
+ ],
+ "WALL_PIER_W": 2.0,
+ "PASS42_V": 12.4,
+ "PASS50_V": 12.2,
+ "DRUM_IN": 41.8,
+ "ROTUNDA_PASS_R": 46.0,
+ "ROTUNDA_PIER_W": 4.5,
+ "TOWER_SHELL_T": 1.2,
+ "TOWER_ARCADE_T": 1.0,
+ "PARAPET_H": 1.1,
+ "PARAPET_T": 0.3,
+ "FLYER_W": 1.2,
+ "FLYER_WALK_W": 2.0,
+ "CHAPEL_T": 2.0,
+ "ROSE_D": 18.0,
+ "ROSE_Z": 62.2
+}

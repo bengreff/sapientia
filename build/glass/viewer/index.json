@@ -1,0 +1,82 @@
+{
+ "note": "Stained glass panes for the viewer. See tools/glass_viewer.py.",
+ "px_per_m": 96.0,
+ "inset": 0.04,
+ "lights": 5359,
+ "lights_all": 5361,
+ "pictures": 1516,
+ "pages": [
+  {
+   "img": "page0.webp",
+   "bin": "page0.bin",
+   "w": 4096,
+   "h": 4096,
+   "verts": 2686,
+   "tris": 2370
+  },
+  {
+   "img": "page1.webp",
+   "bin": "page1.bin",
+   "w": 4096,
+   "h": 4096,
+   "verts": 2431,
+   "tris": 2145
+  },
+  {
+   "img": "page2.webp",
+   "bin": "page2.bin",
+   "w": 4096,
+   "h": 4096,
+   "verts": 3723,
+   "tris": 3285
+  },
+  {
+   "img": "page3.webp",
+   "bin": "page3.bin",
+   "w": 4096,
+   "h": 4096,
+   "verts": 21352,
+   "tris": 18840
+  },
+  {
+   "img": "page4.webp",
+   "bin": "page4.bin",
+   "w": 4096,
+   "h": 4096,
+   "verts": 9803,
+   "tris": 8655
+  },
+  {
+   "img": "page5.webp",
+   "bin": "page5.bin",
+   "w": 4096,
+   "h": 4096,
+   "verts": 5857,
+   "tris": 5177
+  },
+  {
+   "img": "page6.webp",
+   "bin": "page6.bin",
+   "w": 4096,
+   "h": 4096,
+   "verts": 9850,
+   "tris": 8708
+  },
+  {
+   "img": "page7.webp",
+   "bin": "page7.bin",
+   "w": 4096,
+   "h": 4096,
+   "verts": 18935,
+   "tris": 16793
+  },
+  {
+   "img": "page8.webp",
+   "bin": "page8.bin",
+   "w": 4096,
+   "h": 4096,
+   "verts": 18605,
+   "tris": 16551
+  }
+ ]
+}

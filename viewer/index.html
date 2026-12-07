@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sapientia</title>
+<meta name="description" content="Sapientia: an imagined Gothic cathedral built entirely by code, to walk through in the browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/viewer.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/",
+  "three/examples/jsm/": "./vendor/three/examples/jsm/",
+  "three-mesh-bvh": "./vendor/three-mesh-bvh/index.module.js"
+} }
+</script>
+</head>
+<body data-cam="walk" data-view="shell">
+<canvas id="c"></canvas>
+<div id="splash">
+  <div class="splash-box">
+  <svg class="splash-mark" viewBox="-110 -110 220 220" aria-hidden="true">
+    <polygon class="poly" pathLength="1" points="-9.46,96.00 -28.00,92.31 -45.47,85.07 -61.20,74.57 -74.57,61.20 -85.07,45.47 -92.31,28.00 -96.00,9.46 -96.00,-9.46 -92.31,-28.00 -85.07,-45.47 -74.57,-61.20 -61.20,-74.57 -45.47,-85.07 -28.00,-92.31 -9.46,-96.00 9.46,-96.00 28.00,-92.31 45.47,-85.07 61.20,-74.57 74.57,-61.20 85.07,-45.47 92.31,-28.00 96.00,-9.46 96.00,9.46 92.31,28.00 85.07,45.47 74.57,61.20 61.20,74.57 45.47,85.07 28.00,92.31 9.46,96.00"/>
+    <polygon class="poly" pathLength="1" points="-14.32,72.00 -40.78,61.04 -61.04,40.78 -72.00,14.32 -72.00,-14.32 -61.04,-40.78 -40.78,-61.04 -14.32,-72.00 14.32,-72.00 40.78,-61.04 61.04,-40.78 72.00,-14.32 72.00,14.32 61.04,40.78 40.78,61.04 14.32,72.00"/>
+    <polygon class="poly" pathLength="1" points="-19.88,48.00 -48.00,19.88 -48.00,-19.88 -19.88,-48.00 19.88,-48.00 48.00,-19.88 48.00,19.88 19.88,48.00"/>
+    <polygon class="poly" pathLength="1" points="-24.00,24.00 -24.00,-24.00 24.00,-24.00 24.00,24.00"/>
+    <circle class="dot" r="3.2"/>
+  </svg>
+  <div class="splash-title">SAPIENTIA</div>
+  <div class="splash-sub">the cathedral, loading</div>
+  <div class="splash-bar"><div></div></div>
+  <div class="splash-line">Loading the viewer</div>
+  <div class="splash-time"></div>
+  <ul class="splash-steps"></ul>
+  <div class="splash-keys">W A S D to walk · mouse to look · F to fly · Tab to orbit · H hides the panel</div>
+  </div>
+</div>
+<div id="cross" hidden></div>
+<div id="where"></div>
+<div id="panel">
+  <div class="title">Sapientia <span>a cathedral built by code</span></div>
+  <div class="row tabs" id="cams" title="Tab: orbit or on foot. F: fly or walk">
+    <button data-cam="walk">Walk</button><button data-cam="fly">Fly</button><button data-cam="orbit">Orbit</button>
+  </div>
+  <div id="load"><div id="loadbar"><div></div></div><div id="loadtxt">loading ...</div></div>
+  <section>
+    <div class="h">Go to</div>
+    <div id="levels" class="chips"></div>
+    <div id="marks" class="chips"></div>
+    <input type="search" id="find" placeholder="find a room by name or id   ( / )" autocomplete="off">
+    <div id="hits"></div>
+  </section>
+  <section>
+    <div class="h">Show</div>
+    <label class="dev"><input type="checkbox" id="checksOn"> Checks <span id="checksN" class="dim"></span> <kbd>K</kbd></label>
+    <div id="checklist" class="dev" hidden></div>
+    <label><input type="checkbox" id="tintOn"> Rooms tinted by kind <kbd>T</kbd></label>
+    <label><input type="checkbox" id="doorsOpen"> Every door open <kbd>O</kbd></label>
+    <label class="slider">Cut above <input type="range" id="cut" min="-110" max="300" step="0.5" value="300"><span id="cutv">off</span></label>
+  </section>
+  <section>
+    <div class="h">Sun</div>
+    <label class="slider">Date <input type="date" id="date" value="2026-06-21"></label>
+    <label class="slider">Hour <input type="range" id="hour" min="4" max="20.5" step="0.05" value="15"><span id="hourv"></span></label>
+    <label class="slider">Exposure <input type="range" id="ev" min="-3" max="3" step="0.1" value="0"><span id="evv"></span></label>
+  </section>
+  <div class="row tabs dev" id="views"><button data-view="shell">Shell</button><button data-view="plan">3D plan</button></div>
+  <div id="status"></div>
+  <details class="help"><summary>Keys</summary>
+    <div><kbd>Tab</kbd> orbit or on foot · <kbd>F</kbd> fly or walk · click: mouse look (<kbd>Esc</kbd> frees the mouse)</div>
+    <div><kbd>W A S D</kbd> move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump, or up in fly · <kbd>C</kbd>/<kbd>Q</kbd> down · wheel: fly speed</div>
+    <div><kbd>G</kbd> west gate · <kbd>1</kbd>-<kbd>9</kbd> levels · <kbd>PgUp</kbd>/<kbd>PgDn</kbd> level above or below · <kbd>/</kbd> find a room</div>
+    <div>click a surface (or <kbd>L</kbd> at the cross): its label · <kbd>T</kbd> tint · <kbd>O</kbd> doors · <kbd>[</kbd> <kbd>]</kbd> hour · <kbd>H</kbd> hide panel</div>
+    <div class="dev"><kbd>K</kbd> checks · <kbd>M</kbd> mark a problem · <kbd>B</kbd> slots (local tools, <code>?dev=1</code>)</div>
+    <div>Orbit: drag to turn, right-drag to pan, wheel to zoom, double-click to centre on a point</div>
+  </details>
+</div>
+<div id="label" hidden></div>
+<div id="hud"></div>
+<button id="aboutBtn" type="button" aria-haspopup="dialog" aria-controls="about">About</button>
+<div id="about" hidden>
+  <div class="about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" tabindex="-1">
+    <button class="about-close" type="button" aria-label="Close">&times;</button>
+    <h1 id="aboutTitle">Sapientia</h1>
+    <p class="about-sub">The Cathedral Church of Mary, Seat of Wisdom, upon the Rock</p>
+    <p>Sapientia is Latin for wisdom. This is an imagined Gothic cathedral, named from "Wisdom has built her house"
+      (Proverbs 9:1) and the wise man "who built his house upon the rock" (Matthew 7:24). Its motto is "You have
+      ordered all things in measure, number and weight" (Wisdom 11:21). It copies no real building: art comes first,
+      and the engineering need only be plausible.</p>
+
+    <h2>A cross with circles laid over it</h2>
+    <p>A black basalt crag ends in a cliff, and the church stands on its summit. The plan is a cross of four identical
+      arms, seven bays each, about a round hall 96 m across under the central tower. Circles are laid over the cross:
+      ring walks go round the centre at every level, above ground and below. Everything is mirrored about the long
+      east-west axis. The Font stands at the west end and the High Altar at the east, raised 12 m on the living rock.</p>
+
+    <h2>The many and the one</h2>
+    <p>The central tower rises in tiers of 32, 16, 8 and 4 sides, then one point of light 288 m up:
+      the many returning to the one by halving, as an octave halves a string. In the round hall hangs the Corona, a
+      sphere of thirteen nested shells of gilded rings, 36 m across, an image of Creation after Robert Grosseteste's
+      treatise On Light. At its heart is a single ball of gold, and you can only just see it.</p>
+
+    <h2>Measure, number and weight</h2>
+    <p>One set of musical ratios, 6 : 4 : 3 : 2 (the octave, the fifth and the fourth), sizes everything, from the
+      four widths of the aisles to the heights of the roofs. Numbers carry meaning: seven
+      chapels round the east end for Wisdom's seven pillars, thirteen towers for Christ and the twelve. The whole Latin
+      Bible is inlaid letter by letter in the rotunda floor, because the world was read as a book.</p>
+
+    <h2>Water from the altar</h2>
+    <p>A spring rises in a grotto under the altar. Its stream comes out from under the choir steps, as in Ezekiel's
+      vision of the temple (Ezekiel 47), and runs down the centre of the church to the Font, a bronze sea between
+      two bronze pillars after Solomon's temple. There a cross-channel carries it out through both side walls, and it
+      runs on as two straight rivers down the hill. Light and water come down from the altar; people walk up toward it.</p>
+
+    <h2>Rings, gardens and rooms</h2>
+    <p>The Great Ring, a round cloister 288 m across, passes under the altar, so everyone who walks it sees the spring.
+      Outside the church the hill is cut into garden tiers, each 12 m wide and 6 m lower than the last. On the east the cliff cuts them short: three walled tiers make the
+      enclosed garden of the Song of Songs. Nothing is solid that could be a room: rooms open behind the arches of
+      every garden wall, and crypts and tunnels lie under the floor.</p>
+
+    <h2>Three styles</h2>
+    <p>The building ripens as it rises, from black basalt to white marble, as if built from the rock upward over 350 years: Romanesque below ground and in
+      the garden tiers, Gothic from the floor to the roofs, Flamboyant in the tower, where the tracery turns to flame.
+      Each Gothic country gives what it did best: France the chevet, portals and roses; England the vault patterns
+      and pendants; Germany the openwork spires; Italy the statue pinnacles and inlaid floors; Spain the crossing tower
+      and the breadth.</p>
+
+    <h2>Art</h2>
+    <p>Only four kinds of art appear: stained glass, the only pictures; statues; carved stone; and painted
+      geometric patterns, as on the vaults. The glass is real photographs of medieval windows, each cropped to its
+      light and never stretched. The statues are real museum scans and casts, shown full size on flat bases, in sets
+      that belong together. No human figure is made by code.</p>
+
+    <h2>How it was made</h2>
+    <p>Entirely by code. One file holds every dimension; another lays out every room, stair and walkway. The building
+      is carved as solid geometry from a kit of Gothic parts, tile by tile, and every build is checked by machine: every
+      space reachable on foot, nothing floating, every doorway clear. The result is
+      about 14 million triangles, drawn here in your browser.</p>
+
+    <h2>How to move</h2>
+    <ul class="about-keys">
+      <li>Click the view to look with the mouse; <kbd>Esc</kbd> frees the mouse.</li>
+      <li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys to walk, <kbd>Shift</kbd> to run,
+        <kbd>Space</kbd> to jump.</li>
+      <li><kbd>F</kbd> to fly or walk. In flight <kbd>Space</kbd> or <kbd>E</kbd> goes up, <kbd>C</kbd> or
+        <kbd>Q</kbd> down, and the mouse wheel sets the speed.</li>
+      <li><kbd>Tab</kbd> to orbit the whole building: drag to turn, right-drag to pan, wheel to zoom, double-click to
+        centre on a point.</li>
+      <li><kbd>G</kbd> back to the west gate, <kbd>1</kbd> to <kbd>9</kbd> for the levels, <kbd>PgUp</kbd>
+        <kbd>PgDn</kbd> for the level above or below, <kbd>/</kbd> to find a room by name.</li>
+      <li>Click a surface to name it. <kbd>[</kbd> <kbd>]</kbd> change the hour of the sun, <kbd>H</kbd> hides the
+        side panel.</li>
+      <li>Best on a desktop browser with a keyboard and mouse. The first visit downloads about 730 MB.</li>
+    </ul>
+
+    <h2>Credits</h2>
+    <p class="about-note">Every statue, carving and stained-glass image used here is listed with its author or source
+      and licence. Images under CC BY and CC BY-SA were cropped and masked to the window lights; models were re-meshed,
+      rescaled and given new materials.</p>
+    <div id="credits"><p class="about-note">Loading the list ...</p></div>
+  </div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sapientia</title>
+<link rel="icon" href="data:,">
+<noscript><meta http-equiv="refresh" content="0; url=viewer/"></noscript>
+<style>html,body{margin:0;height:100%;background:#15120e;color:#e8e2d4;font:16px Georgia,serif}
+body{display:flex;align-items:center;justify-content:center}a{color:#c9a24a}</style>
+</head>
+<body>
+<p>Opening <a href="viewer/">Sapientia</a> ...</p>
+<script>
+// after this page has loaded, so its own request is complete (a redirect while it loads aborts it)
+addEventListener('load', () => setTimeout(() => location.replace('viewer/' + location.search + location.hash), 0));
+</script>
+</body>
+</html>

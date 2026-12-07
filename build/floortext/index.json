@@ -1,0 +1,26 @@
+{
+ "note": "The Vulgate on the rotunda floor, a pie slice a book. See tools/floor_text.py.",
+ "source": "Clementine Vulgate, public domain (scrollmapper/bible_databases VulgClementine.json)",
+ "books": 73,
+ "chars": 4046532,
+ "letter_h": 0.0325,
+ "pitch": 0.0406,
+ "advance": 0.0195,
+ "r0": 15.6,
+ "r1": 41.0,
+ "rows": 624,
+ "cols": 13188,
+ "head_rows": 2,
+ "head_h": 0.0634,
+ "head_adv": 0.038,
+ "head_rc": 15.6406,
+ "title_w": 48,
+ "slice_bins": 4096,
+ "glyphs": " ABCDEFGHIKLMNOPQRSTVXYZ0123456789.,:;?!+",
+ "atlas_cell": [
+  40,
+  64
+ ],
+ "atlas_per_row": 16,
+ "atlas_rows": 3
+}
